@@ -112,6 +112,26 @@ html{background:#111d1a}
 #fitmini .note,#fitmini footer,#fitmini .quiet{font-size:13px}
 #fitmini .go{font-size:14px}
 }
+#fitmini .answer-actions{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;align-items:center}
+#fitmini .answer-actions>:first-child{margin-right:8px}
+#fitmini .answer-actions .alternative{
+ display:flex;align-items:center;justify-content:center;gap:8px;
+ min-height:48px;padding:9px 10px;border:1px solid var(--brand);border-radius:12px;
+ background:var(--wash);color:var(--brand);font-size:16px;font-weight:700;line-height:1.4;
+}
+#fitmini .alternative svg{width:19px;height:19px;flex:none}
+#fitmini .answer-actions.compare{grid-template-columns:auto 1fr 1.4fr 1.55fr}
+#fitmini .compare .alternative{font-size:15px;padding-inline:6px}
+@media(hover:hover){#fitmini .alternative:hover{background:var(--brand);color:var(--paper)}}
+#fitmini .alternative:active{background:var(--brand);color:var(--paper)}
+@container(max-width:530px){
+ #fitmini .answer-actions,#fitmini .answer-actions.compare{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #fitmini .answer-actions:not(.compare)>:first-child{grid-column:1/-1;grid-row:2;justify-self:start;margin:0}
+ #fitmini .answer-actions:not(.compare)>span{padding-top:5px}
+ #fitmini .answer-actions .alternative{font-size:15px;gap:5px;padding-inline:4px}
+ #fitmini .answer-actions.compare .alternative{font-size:14px}
+ #fitmini .alternative svg{width:17px;height:17px}
+}
 @media(prefers-reduced-motion:reduce){#fitmini *{transition:none!important}}
 </style>
 </head>
@@ -169,12 +189,17 @@ main.querySelector('h1').focus({preventScroll:true});
 window.scrollTo(0,0);
 }
 const btn=(id,word,cls='quiet')=>'<button type="button" data-id="'+id+'" class="'+cls+'">'+word+'</button>';
+function alternative(id,word){
+ const paths={tie:'M5 9h14M5 15h14',pass:'M5 5l10 7-10 7zM19 5v14'};
+ const icon=paths[id]?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[id]+'"/></svg>':'';
+ return btn(id,icon+word,'alternative');
+}
 const link=(id,fn)=>{main.querySelector('[data-id="'+id+'"]').onclick=fn};
 const card=(id,i,s,active=false)=>'<button class="choice" type="button" data-id="'+id+'" aria-pressed="'+active+'"><b>'+('ABC'[i])+'</b><span>'+s+'</span></button>';
 function ask(){
 const q=qs[step],set=order[step];
 screen('읽기 취향　'+(step+1)+' / 8',100*(step+1)/9,q[1],step===0?'편한 글을 고르면 AI에 붙여 넣을 설명 지침을 만들어 줄게.':'더 편한 쪽을 눌러 줘. 정답은 없어.',
-'<div class="choices">'+set.map((k,i)=>card('o'+i,i,q[2][k][2],answers[step]===k)).join('')+'</div><footer>'+(step?btn('prev','← 이전'):'<span>예상 1~2분</span>')+btn('tie','차이 없음')+btn('pass','건너뛰기')+'</footer>'+(step?'':btn('resume','설정 코드로 이어하기')));
+'<div class="choices">'+set.map((k,i)=>card('o'+i,i,q[2][k][2],answers[step]===k)).join('')+'</div><footer class="answer-actions">'+(step?btn('prev','← 이전'):'<span>예상 1~2분</span>')+alternative('tie','차이 없음')+alternative('pass','건너뛰기')+'</footer>'+(step?'':btn('resume','설정 코드로 이어하기')));
 if(!step)link('resume',()=>{tune(qs.map(()=>-1));const field=main.querySelector('#fm-load');field.closest('details').open=true;field.focus()});
 const select=k=>{answers[step]=k;if(++step===8)compare();else ask()};
 set.forEach((k,i)=>link('o'+i,()=>select(k)));link('tie',()=>select(-1));link('pass',()=>select(-1));if(step)link('prev',()=>{step--;ask()});
@@ -208,7 +233,7 @@ const sample=compose(answers);
 if(sample===baseline)return result();
 which=Math.random()<.5?0:1;compared=true;
 screen('마지막 비교',100,'어느 설명을 다시 읽고 싶어?','가상의 배송 사례야. 어떤 글이 네 선택을 반영했는지는 고른 뒤에 공개할게.',
-'<div class="choices">'+[0,1].map(i=>card('c'+i,i,i===which?sample:baseline)).join('')+'</div><footer>'+btn('prev','← 이전')+btn('tie','비슷해')+btn('neither','둘 다 불편해')+btn('skip','비교 건너뛰기')+'</footer>');
+'<div class="choices">'+[0,1].map(i=>card('c'+i,i,i===which?sample:baseline)).join('')+'</div><footer class="answer-actions compare">'+btn('prev','← 이전')+alternative('tie','비슷해')+alternative('neither','둘 다 불편해')+alternative('skip','비교 건너뛰기')+'</footer>');
 [0,1].forEach(i=>link('c'+i,()=>{vote=i;result()}));link('tie',()=>{vote=-1;result()});link('neither',()=>{vote=-2;result()});link('skip',()=>result());link('prev',()=>{step=7;ask()});
 }
 function guide(){return answers.map((v,i)=>v<0?'':qs[i][2][v][1]).filter(Boolean).join(' ')}
