@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#106251">
+<meta name="description" content="짧은 예문 8개를 비교하고 내게 잘 읽히는 AI 설명 지침을 만들어 보세요. 가입 없이 브라우저에서 바로 시작합니다.">
+<title>ReadFit-assist — 나에게 잘 읽히는 AI 답변</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23116454'/%3E%3Cpath fill='white' d='M7 11l12 4v16L7 27zM22 15l11-4v16l-11 4z'/%3E%3C/svg%3E">
+<style>
+#fitmini{color-scheme:light dark;--paper:light-dark(#fffefa,#1e2222);--ink:light-dark(#192e2c,#f3f5ef);--soft:light-dark(#566b68,#b6c6c2);--brand:light-dark(#086052,#98e0cd);--wash:light-dark(#e9f4f0,#233f39);--hair:light-dark(#d8e3df,#42524e);font:15px/1.68 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;padding:10px 5px;container-type:inline-size}
+#fitmini *{box-sizing:border-box}
+#fitmini section{max-width:685px;margin:auto;padding:22px clamp(15px,4.3cqw,30px);background:var(--paper);border-radius:19px;border:1px solid var(--hair)}
+#fitmini header,#fitmini header b,#fitmini footer,#fitmini .line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#fitmini header{gap:22px;color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
+#fitmini header b{color:var(--brand);font-size:16px}
+#fitmini .fm-track{height:4px;background:var(--hair);margin:16px 0 21px;border-radius:5px}
+#fitmini #fm-fill{height:100%;background:var(--brand);border-radius:5px}
+#fitmini h2,#fitmini h3,#fitmini p{margin:0;color:inherit}
+#fitmini h2{font-family:inherit;font-size:clamp(19px,4cqw,23px);font-weight:700;line-height:1.42;letter-spacing:-.045em;margin-bottom:6px}
+#fitmini h3{font:inherit;font-weight:700;margin:16px 0 6px}
+#fitmini .note,#fitmini footer{font-size:13px;color:var(--soft)}
+#fitmini .choices{display:grid;gap:10px;margin-top:17px}
+#fitmini button{font:inherit;letter-spacing:inherit;text-align:left;min-height:44px;cursor:pointer;padding:13px 16px;background:var(--paper);color:var(--ink);border:1px solid var(--hair);border-radius:13px;white-space:normal}
+#fitmini .choice{display:flex;align-items:baseline;gap:13px;width:100%}
+#fitmini .choice>b{flex:none;background:var(--wash);color:var(--brand);font-size:13px;text-align:center;line-height:26px;width:27px;border-radius:7px}
+#fitmini .choice>span{flex:1;min-width:0}
+#fitmini .choice[aria-pressed=true],#fitmini .quiet[aria-pressed=true]{border-color:var(--brand);background:var(--wash);color:var(--ink)}
+#fitmini .choice[aria-pressed=true]>b{background:var(--brand);color:var(--paper)}
+@media(hover:hover){#fitmini .choice:hover{border-color:var(--brand)}#fitmini .quiet:hover{text-decoration:underline}}
+#fitmini footer{justify-content:space-between;margin-top:13px;gap:6px}
+#fitmini .quiet{padding:8px;color:var(--soft);border:1px solid transparent;font-size:13px}
+#fitmini .go{color:var(--paper);background:var(--brand);text-align:center;font-weight:600;border:none;padding:10px 18px;font-size:14px}
+#fitmini .go:disabled{opacity:.42;cursor:default}
+#fitmini .passage{background:var(--wash);padding:17px 18px;line-height:1.9;border-radius:12px;margin:17px 0 10px}
+#fitmini .passage p+p{margin-top:10px}
+#fitmini .mini{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}
+#fitmini .mini span:nth-child(-n+3){font-size:13px;color:var(--soft)}
+#fitmini .line{justify-content:space-between;border-bottom:1px solid var(--hair);padding:8px 0;font-size:14px}
+#fitmini .line b,#fitmini summary{color:var(--brand)}
+#fitmini summary{cursor:pointer;padding:10px 0;font-weight:600}
+#fitmini label{display:block;font-size:13px;color:var(--soft);margin-top:13px}
+#fitmini textarea,#fitmini input{font:inherit;font-size:16px;line-height:1.6;min-width:0;background:var(--paper);border:1px solid var(--hair);color:var(--ink);border-radius:10px;padding:10px}
+#fitmini textarea{display:block;width:100%;resize:vertical;margin:6px 0}
+#fitmini input{width:105px}
+#fitmini details p{margin-bottom:10px;font-size:14px}
+@container(max-width:450px){#fitmini .choice{gap:8px;padding:11px 10px}#fitmini section{padding:16px 13px}#fitmini header{gap:12px}#fitmini .go{padding:9px 13px}#fitmini .quiet{padding:6px}#fitmini .line{gap:4px}}
+#fitmini strong{font-weight:700}
+#fitmini .mini{margin:5px 0}
+#fitmini .mini span:nth-child(n+4){border-top:1px solid var(--hair)}
+#fitmini select{font:inherit;max-width:100%;padding:7px 9px;border:1px solid var(--hair);background:var(--paper);color:var(--ink);border-radius:8px;min-height:44px}
+#fitmini .choice{line-height:1.72}
+#fitmini .choice[aria-pressed=true]>b{background:var(--brand);color:var(--paper)}
+#fitmini .line label{margin:0}
+#fitmini .tags{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#fitmini .tags button{padding:7px 12px;font-size:14px;border-radius:10px}
+#fitmini .tags button:hover,#fitmini .tags button[aria-pressed=true]{background:var(--wash);border-color:var(--brand)}
+#fitmini .tags b{font-weight:500;color:var(--brand)}
+#fitmini .inset{display:block;padding-left:13px;border-left:3px solid var(--hair);margin:6px 0}
+#fitmini details{margin-top:10px;border-top:1px solid var(--hair)}
+#fitmini .pick{width:100%;margin-top:5px}
+#fitmini .dim{font-size:13px;color:var(--soft);display:block}
+#fitmini .pro{font-weight:600;color:var(--brand)}
+#fitmini .mini{font-variant-numeric:tabular-nums}
+#fitmini .msg{margin-top:12px;color:var(--brand);font-weight:600}
+
+html{background:#f4f6f1;color:#18312d}
+body{margin:0}
+#fitmini{--paper:#fff;--ink:#1a302c;--brand:#106251;--soft:#516660;--wash:#e8f5ee;--hair:#d7e3dd;padding:clamp(14px,5vh,60px) 16px 12px;font-size:16px;line-height:1.7;letter-spacing:-.025em}
+#fitmini section{max-width:710px;background:transparent;padding:0;border:0}
+#fitmini header{justify-content:space-between;margin-bottom:17px}
+#fitmini header b{font:700 20px/1.25 system-ui,sans-serif;letter-spacing:-.045em;gap:10px}
+#fitmini header span{font-size:14px;font-weight:600}
+#fitmini h1{font:700 clamp(22px,4.4cqw,29px)/1.35 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.055em;margin:0 0 9px;outline:none}
+#fitmini main{padding:clamp(20px,5cqw,36px);border:1px solid var(--hair);border-radius:0 0 20px 20px;border-top:0;background:var(--paper);box-shadow:0 14px 42px #12382d08}
+#fitmini .fm-track{height:5px;margin:0;border-radius:4px 4px 0 0}
+#fitmini #fm-fill{transition:width .18s ease}
+#fitmini .choices{gap:12px;margin-top:25px}
+#fitmini .choice{padding:18px;line-height:1.65;transition:background .12s,border-color .12s}
+#fitmini .choice>b{font:700 14px/30px system-ui,sans-serif;width:30px;border-radius:9px}
+#fitmini .note,#fitmini .quiet,#fitmini footer{font-size:14px}
+#fitmini .go{border-radius:11px}
+#fitmini .tags button{flex:1 1 22%;text-align:center}
+#fitmini .tags .dim{margin-top:3px}
+#fitmini .note+#fm-guide,#fitmini #fm-remark{margin-top:18px}
+#fitmini textarea{font-size:15px}
+#fitmini footer{margin-top:17px}
+#fitmini footer .quiet{padding-inline:4px}
+#fitmini .mini{width:100%;font-size:14px;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--hair);border-radius:8px;overflow:hidden}
+#fitmini .mini span{padding:4px 2px}
+#fitmini .mini span:nth-child(-n+3){background:var(--wash)}
+#fitmini [data-id=resume]{display:block;margin:auto;color:var(--brand);font-weight:600}
+#fitmini .bottom{margin:18px auto 0;max-width:690px;color:var(--soft);text-align:center;font-size:13px}
+#fitmini .bottom summary{display:inline-block;font-size:13px;cursor:pointer;padding:5px}
+#fitmini .bottom p{max-width:530px;margin:6px auto}
+#fitmini :is(button,select,textarea,summary):focus-visible{outline:3px solid #c67c0d;outline-offset:3px}
+#fitmini .quiet[disabled]{opacity:.45;cursor:default}
+@media(hover:hover){#fitmini .choice:hover{background:var(--wash)}}
+@media(prefers-color-scheme:dark){
+html{background:#111d1a}
+#fitmini{--paper:#1c2c28;--ink:#eef7f3;--brand:#99e8cb;--soft:#bbcfc8;--wash:#26453b;--hair:#3c564e}}
+@media(max-width:520px){
+#fitmini{padding:18px 12px;font-size:15px}
+#fitmini .choice{padding:14px 12px;gap:9px}
+#fitmini .choice>b{line-height:26px;width:26px}
+#fitmini main{padding:23px 16px 16px}
+#fitmini header b{font-size:17px;gap:7px}
+#fitmini header{gap:8px}
+#fitmini header span{font-size:12px}
+#fitmini .tags button{flex-basis:44%}
+#fitmini .choices{margin-top:18px}
+#fitmini .note,#fitmini footer,#fitmini .quiet{font-size:13px}
+#fitmini .go{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#fitmini *{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="fitmini"  lang="ko">
+ <section aria-label="나에게 맞는 글 찾기">
+  <header><b><svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#116454"/><path d="M7 11c5 0 9 1 13 4v16c-4-3-8-4-13-4z" fill="#f8fcf9"/><path d="M22 15c3-3 7-4 11-4v16c-4 0-8 1-11 4z" fill="#b6efd2"/><path fill="#f8bc50" d="M26 9h4v11l-2-2-2 2z"/></svg> ReadFit-assist</b><span id="fm-status"></span></header>
+  <div class="fm-track" aria-hidden="true"><div id="fm-fill"></div></div>
+  <main id="fm-body"></main><noscript>테스트를 시작하려면 브라우저에서 JavaScript를 켜 줘.</noscript>
+ </section>
+ <div class="bottom">8문항으로 나에게 맞는 AI 설명 지침 만들기
+ <details><summary>응답은 어디에 남을까?</summary><p>이 앱은 선택한 답과 입력한 의견을 브라우저에서만 처리해. 새로고침하면 설정이 사라질 수 있으니 다시 쓰려면 결과의 설정 코드를 복사해 둬. GitHub Pages에서 접속하면 호스팅 제공자가 보안을 위해 접속 IP를 기록해.</p></details></div>
+</div>
+
+<script>
+(()=>{
+const box=document.getElementById('fitmini'),main=box.querySelector('#fm-body');
+const grid=(items)=>'<span class="mini">'+items.map(x=>'<span>'+x+'</span>').join('')+'</span>';
+const qs=[
+['결론 위치','어느 쪽이 가장 빨리 눈에 들어와?',[
+ ['두괄식','결론을 먼저 말해 줘.','회의는 온라인으로 연다. 참석자 절반이 출장 중이다.'],
+ ['미괄식','근거를 설명하고 마지막에 결론을 말해 줘.','참석자 절반이 출장 중이다. 회의는 온라인으로 연다.'],
+ ['양괄식','먼저 결론을 말하고 끝에 핵심만 짚어 줘.','회의는 온라인으로 연다. 참석자 절반이 출장 중이다. 이번엔 화상으로 만나자.']]],
+['문장 길이','어느 문장이 술술 읽혀?',[
+ ['짧게','한 문장에 한 가지 생각을 담아 줘.','비가 그쳤다. 구름이 걷혔다. 산 정상이 보였다.'],
+ ['이어 쓰기','관련된 생각은 자연스럽게 한 문장으로 이어 줘.','비가 그치고 구름이 걷히자 산 정상이 보였다.']]],
+['정보량','바쁜 아침에 받을 보고로 어느 쪽이 좋아?',[
+ ['핵심 위주','중요한 조건은 남기고 핵심만 알려 줘.','배송 시간이 하루 줄었다.'],
+ ['세부 정보 포함','주요 수치와 전후 변화도 알려 줘.','배송 시간이 하루 줄었다. 기존 3일에서 2일로 단축됐다.']]],
+['말투','계속 읽고 싶은 말투는 어느 쪽이야?',[
+ ['대화체','편한 대화체로 써 줘.','두 결과를 비교하려면 먼저 단위를 맞춰야 해.'],
+ ['문어체','간결한 문어체로 써 줘.','두 결과를 비교하려면 먼저 단위를 맞춰야 한다.']]],
+['개념 설명','새 개념을 배울 때 어느 순서가 더 편해?',[
+ ['원리 먼저','새 개념은 원리를 먼저 설명한 뒤 예를 들어 줘.','비율은 전체에서 일부가 차지하는 몫이다. 10명 중 3명이면 30%다.'],
+ ['예시 먼저','새 개념은 예시를 먼저 보여 주고 원리를 설명해 줘.','10명 중 3명이면 30%다. 비율은 전체에서 일부가 차지하는 몫이다.']]],
+['비교 형식','두 방법을 비교하기 가장 편한 형식은?',[
+ ['문장','비교할 때는 문장으로 설명해 줘.','A는 5분에 8천 원, B는 7분에 6천 원이다.'],
+ ['목록','비교할 때는 항목별 목록을 써 줘.','• A　5분, 8천 원<br>• B　7분, 6천 원'],
+ ['표','여러 값을 비교할 때는 표로 보여 줘.',grid(['방법','시간','비용','A','5분','8천 원','B','7분','6천 원'])]]],
+['강조','다시 훑어볼 때 어느 쪽이 편해?',[
+ ['기본','굵은 글씨 없이 써 줘.','신청은 목요일에 마감하고 결과는 월요일에 발표한다.'],
+ ['핵심 강조','핵심 단어나 숫자만 굵게 표시해 줘.','신청은 <strong>목요일</strong>에 마감하고 결과는 <strong>월요일</strong>에 발표한다.']]],
+['전문용어','낯선 용어를 만나면 어떻게 읽고 싶어?',[
+ ['원어 유지','전문용어는 원어를 그대로 써 줘.','이 장비의 latency는 20ms다.'],
+ ['첫 등장에 풀이','전문용어는 처음 나올 때 쉽게 풀어 줘.','이 장비의 latency(응답을 기다리는 시간)는 20ms다.']]]
+];
+function shuffled(list){const arr=list.slice();for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+let step,answers,order,which,vote,compared,orig;
+function start(){state=null;history=[];remark='';scope=0;step=0;answers=qs.map(()=>-2);order=qs.map(q=>shuffled(q[2].map((v,i)=>i)));vote=null;compared=false;orig=[];ask()}
+function screen(status,percent,heading,note,content){
+box.querySelector('#fm-status').textContent=status;
+box.querySelector('#fm-fill').style.width=percent+'%';
+main.innerHTML='<h1 tabindex="-1">'+heading+'</h1><p class="note">'+note+'</p>'+content;
+main.querySelector('h1').focus({preventScroll:true});
+window.scrollTo(0,0);
+}
+const btn=(id,word,cls='quiet')=>'<button type="button" data-id="'+id+'" class="'+cls+'">'+word+'</button>';
+const link=(id,fn)=>{main.querySelector('[data-id="'+id+'"]').onclick=fn};
+const card=(id,i,s,active=false)=>'<button class="choice" type="button" data-id="'+id+'" aria-pressed="'+active+'"><b>'+('ABC'[i])+'</b><span>'+s+'</span></button>';
+function ask(){
+const q=qs[step],set=order[step];
+screen('읽기 취향　'+(step+1)+' / 8',100*(step+1)/9,q[1],step===0?'편한 글을 고르면 AI에 붙여 넣을 설명 지침을 만들어 줄게.':'더 편한 쪽을 눌러 줘. 정답은 없어.',
+'<div class="choices">'+set.map((k,i)=>card('o'+i,i,q[2][k][2],answers[step]===k)).join('')+'</div><footer>'+(step?btn('prev','← 이전'):'<span>예상 1~2분</span>')+btn('tie','차이 없음')+btn('pass','건너뛰기')+'</footer>'+(step?'':btn('resume','설정 코드로 이어하기')));
+if(!step)link('resume',()=>{tune(qs.map(()=>-1));const field=main.querySelector('#fm-load');field.closest('details').open=true;field.focus()});
+const select=k=>{answers[step]=k;if(++step===8)compare();else ask()};
+set.forEach((k,i)=>link('o'+i,()=>select(k)));link('tie',()=>select(-1));link('pass',()=>select(-1));if(step)link('prev',()=>{step--;ask()});
+}
+const defaults=[1,0,0,1,1,0,0,0];
+const baseline=compose(defaults);
+function compose(picks){
+const a=picks.map((v,i)=>v<0?defaults[i]:v);
+const talk=a[3]===0,term=a[7]===1?'중앙값(크기순으로 놓았을 때 가운데 값)':'중앙값';
+let used=false;
+const mid=()=>{const w=used?'중앙값':term;used=true;return w};
+const mark=x=>a[6]===1?'<strong>'+x+'</strong>':x;
+const conclusion=()=>'이 세 건을 대표하는 값으로는 '+mid()+' '+mark('2일')+'이 더 '+(talk?'적절해.':'적절하다.');
+const first=a[0]!==1?conclusion():'';
+const why='유난히 오래 걸린 배송 한 건이 평균을 '+(talk?'끌어올렸어.':'끌어올렸다.');
+const data='세 건의 배송에 각각 2일, 2일, 8일이 '+(a[1]===1?'걸렸고':talk?'걸렸어.':'걸렸다.');
+const x=mid();
+let values='평균은 4일이고 '+x+'은 '+mark('2일')+(talk?'이야.':'이다.');
+if(a[5]===1)values='<br>• 평균　4일<br>• '+x+'　'+mark('2일')+'<br>';
+if(a[5]===2)values=grid(['구분','평균',x,'기간','4일',mark('2일')]);
+const example=data+(a[1]===1&&a[5]>0?(talk?' 대표값은 다음과 같아.':' 대표값은 다음과 같다.'):'')+' '+values;
+const extra=a[2]===1?(talk?' 세 값을 더한 12일을 3으로 나누면 평균 4일이 나와.':' 세 값을 더한 12일을 3으로 나누면 평균 4일이 나온다.'):'';
+const middle=a[4]===0?[why,example+extra]:[example+extra,why];
+const end=a[0]===1?conclusion():a[0]===2?'그래서 여기서는 '+mark('2일')+'을 대표값으로 '+(talk?'써.':'쓴다.'):'';
+return [first,...middle,end].filter(Boolean).join(' ');
+}
+function compare(){
+orig=answers.slice();vote=null;compared=false;
+if(answers.every(x=>x<0))return result();
+const sample=compose(answers);
+if(sample===baseline)return result();
+which=Math.random()<.5?0:1;compared=true;
+screen('마지막 비교',100,'어느 설명을 다시 읽고 싶어?','가상의 배송 사례야. 어떤 글이 네 선택을 반영했는지는 고른 뒤에 공개할게.',
+'<div class="choices">'+[0,1].map(i=>card('c'+i,i,i===which?sample:baseline)).join('')+'</div><footer>'+btn('prev','← 이전')+btn('tie','비슷해')+btn('neither','둘 다 불편해')+btn('skip','비교 건너뛰기')+'</footer>');
+[0,1].forEach(i=>link('c'+i,()=>{vote=i;result()}));link('tie',()=>{vote=-1;result()});link('neither',()=>{vote=-2;result()});link('skip',()=>result());link('prev',()=>{step=7;ask()});
+}
+function guide(){return answers.map((v,i)=>v<0?'':qs[i][2][v][1]).filter(Boolean).join(' ')}
+function result(){
+const empty=orig.every(v=>v<0);
+let note=empty?'선택한 항목이 없어서 비교는 생략했어. 아래에서 원하는 항목만 정할 수 있어.':!compared?'두 버전이 같아 비교를 생략했어.':('맞춤 글은 '+('AB'[which])+'였어. '+(vote===null?'비교는 건너뛰었어.':vote===-2?'아래에서 불편한 부분만 다시 맞춰 봐.':vote<0?'두 글이 비슷하게 느껴졌구나.':vote===which?'이번에는 맞춤 글을 골랐어.':'이번에는 기본 글을 골랐어. 원하는 항목만 바꿔 봐.'));
+const rows=qs.map((q,i)=>'<div class="line"><label for="fmt'+i+'">'+q[0]+'</label><select data-num="'+i+'" id="fmt'+i+'">'+q[2].map((opt,k)=>'<option value="'+k+'"'+(answers[i]===k?' selected':'')+'>'+opt[0]+'</option>').join('')+'<option value="-1"'+(answers[i]<0?' selected':'')+'>지정 안 함</option></select></div>').join('');
+screen('결과　·　첫 설정',100,'내 AI 설명 지침',note,
+'<label for="fm-guide">아래 문장을 복사해 사용하는 AI 채팅에 붙여 넣어 줘.</label><textarea id="fm-guide" readonly rows="5"></textarea><footer>'+btn('edit','항목별 조정')+btn('copy','지침 복사','go')+'</footer><p class="note" id="fm-feedback" role="status"></p><div id="fm-editor" hidden>'+rows+'<h3>바꾼 글 미리 보기</h3><div class="passage" id="fm-preview"></div></div><footer><span>읽기 선호만 확인했어. 이해도와 장기 기억은 따로 확인해야 해.</span>'+btn('reset','처음부터')+'</footer>');
+const backup=document.createElement('details');
+backup.innerHTML='<summary>다음에 이어 쓸 설정 코드</summary><p class="note">이 코드를 따로 보관해 뒀다가 첫 화면에서 불러와 줘.</p><textarea id="fm-code" aria-label="설정 코드" readonly rows="2"></textarea><footer><span id="fm-copied" role="status"></span>'+btn('code','코드 복사','go')+'</footer>';
+main.insertBefore(backup,main.lastElementChild);
+const codeBox=backup.querySelector('textarea');
+wireCopy('code',codeBox,backup.querySelector('#fm-copied'));
+const field=main.querySelector('textarea'),feedback=main.querySelector('#fm-feedback'),editor=main.querySelector('#fm-editor');
+function refresh(){codeBox.value='RF2-'+answers.map(v=>v+1).join('')+'-00000000-00000000';backup.querySelector('#fm-copied').textContent='';const value=guide();field.value=value||'이번에는 선호 차이가 없었어. 글의 목적에 맞게 설명해 줘.';feedback.textContent='';main.querySelector('#fm-preview').innerHTML=value?compose(answers):baseline}
+refresh();main.querySelectorAll('select').forEach(s=>s.onchange=()=>{answers[Number(s.dataset.num)]=Number(s.value);refresh()});
+link('edit',()=>{editor.hidden=!editor.hidden;main.querySelector('[data-id="edit"]').textContent=editor.hidden?'항목별 조정':'조정 닫기'});
+link('copy',async()=>{field.focus();field.select();try{await navigator.clipboard.writeText(field.value);feedback.textContent='복사했어. 채팅에 붙여넣어 줘.'}catch{feedback.textContent='선택된 내용을 복사해 줘. 컴퓨터에서는 Ctrl+C 또는 ⌘C를 누르면 돼.'}});
+const refine=document.createElement('div');
+refine.innerHTML=btn('tune','추가 테스트 · 불편한 점 조정','go');
+main.insertBefore(refine,main.lastElementChild);
+link('tune',()=>tune(answers));
+link('reset',resetTest);
+}
+function resetTest(){if(window.confirm('현재 선택과 조정 내역을 모두 지우고 새로 시작할까?'))start()}
+
+const bank=qs.map(q=>q[2].map(a=>a.slice(0,2)));
+bank[1].push(['자연스럽게 끊기','관련된 내용은 이어 쓰고 생각이 바뀌면 문장을 나눠 줘.']);
+bank[2].push(['핵심과 이유','핵심과 필요한 이유까지만 설명해 줘.']);
+bank[3].push(['존댓말','부드러운 존댓말로 써 줘.']);
+bank[5].push(['차이까지 표에','비교표 안에 수치 차이와 의미를 담고 본문에서 되풀이하지 마.']);
+bank[6].push(['강조와 들여쓰기','핵심어는 굵게, 하위 설명은 들여쓴 목록으로 정리해 줘.']);
+bank[7].push(['별도 풀이','첫 등장에 영문과 한글을 함께 쓰고 뜻을 별도로 풀어 줘.']);
+const topics=['결론 위치','문장 길이','설명 분량','말투','개념 순서','비교 방식','강조와 배치','용어 풀이'];
+const matchers=[/결론|앞부분|뒤에|요점|두괄|미괄|양괄/,/문장|호흡|한 문|뚝뚝|끊어/,/길어|길다|분량|장황|간단|짧|자세|부족|많아|이유|요약|반복|중복|되풀이/,/말투|반말|존댓|존대|딱딱|어조|대화체|문어체/,/개념|사례|예시|예를|원리|정의|추상/,/비교|도표|표가|표는|표를|표로|표에|표 안|표 밑|표 아래|수치|차이|숫자/,/들여|정리|굵|강조|빽빽|문단|줄바꿈|배치|가독|한눈|눈에|목록/,/용어|영어|낯선|영문|뜻|한글|괄호|전문|약어/];
+const scopes=['이번 답변','논문 요약','업무 보고','기본 지침'];
+const label=(i,k)=>k<0?'미지정':bank[i][k][0];
+function samples(i,n){
+const pad=s=>'<span class="inset">'+s+'</span>';
+if(i===0){const [a,b,c]=n?['이번 강의는 녹화할 거야.','참석자 절반이 해외에 있어.','그래서 이번에는 녹화해 두기로 했어.']:['오후에 장비를 점검해.','오전에 예약이 몰렸어.','점검은 오후에 진행돼.'];return [a+' '+b,b+' '+a,a+' '+b+' '+c]}
+if(i===1)return n?['실험이 끝났어. 기록을 정리했어. 팀에 보냈어.','실험이 끝나서 기록을 정리한 뒤 팀에 보냈어.','실험이 끝났어. 기록을 정리한 뒤 팀에 보냈어.']:['비가 왔어. 길이 막혔어. 도착이 늦었어.','비가 와서 길이 막히는 바람에 도착이 늦었어.','비가 와서 길이 막혔어. 도착이 늦었어.'];
+if(i===2)return n?['결과 발표가 연기됐어.','추가 검토로 결과 발표가 수요일에서 금요일로 이틀 미뤄졌어.','추가 검토가 필요해서 결과 발표가 미뤄졌어.']:['대기 시간이 줄었어.','창구를 하나 더 열었더니 평균 대기 시간이 10분에서 6분으로 줄었어.','창구를 하나 더 열었더니 대기 시간이 줄었어.'];
+if(i===3){const a=n?'기록을 남기면 다음에 같은 조건을 찾기 쉬':'제목을 먼저 보면 글의 흐름을 잡기 쉬';return [a+'워.',a+'워진다.',a+'워요.']}
+if(i===4){const [a,b]=n?['범위는 최댓값에서 최솟값을 뺀 값이야.','2, 5, 9의 범위는 7이야.']:['평균은 합계를 개수로 나눈 값이야.','2와 6의 평균은 4야.'];return [a+' '+b,b+' '+a]}
+if(i===5){const [a,b,c]=n?['12만 원','9만 원','3만 원 절감']:['20분','15분','5분 단축'];return [n?'비용이 12만 원에서 9만 원으로 3만 원 줄었어.':'시간이 20분에서 15분으로 5분 줄었어.','• 기존　'+a+'<br>• 신규　'+b+'<br>• 효과　'+c,grid(['구분','기존','신규',n?'비용':'시간',a,b])+c,grid(['기존','신규','차이',a,b,c])]}
+if(i===6){const [a,b,c]=n?['결과 검토','단위 확인','누락 값 확인']:['회의 준비','자료 공유','참석자 확인'];const rest='에 필요한 일은 '+b+(n?'과 ':'와 ')+c+'이야.';return [a+rest,'<strong>'+a+'</strong>'+rest,'<strong>'+a+'</strong>'+pad('• '+b+'<br>• '+c)]}
+const [a,b,c,d]=n?['Median','중앙값','세 값을 크기순으로 놓았을 때 가운데 있는 값','4일']:['Throughput','처리량','일정 시간에 처리한 작업의 양','시간당 30건'];return [a+'은 '+d+'이야.',a+'('+c+')은 '+d+'이야.',a+'('+b+')은 '+d+'이야.'+pad('<strong>'+b+'</strong>은 '+c+'이야.')];
+}
+let state,history,focus,round,scope,draft,remark;
+const values=(s=scope)=>state.base.map((v,i)=>s===3?v:state.extra[s][i]??v);
+const rules=arr=>arr.map((k,i)=>k==null||k<0?'':bank[i][k][1]).filter(Boolean).join(' ');
+function tune(seed){
+state={base:seed.slice(),extra:[{},{},{}]};history=[];round=0;scope=0;remark='';home();
+}
+function guideText(includeOnce=true){
+const base=rules(state.base)||'글의 목적에 맞춰 설명해 줘.';
+const exceptions=(includeOnce?[1,2,0]:[1,2]).filter(j=>Object.keys(state.extra[j]).length).map(j=>(j===0?'바로 다음 답변에만':scopes[j]+'에만')+' 아래 규칙을 우선해 줘. '+rules(bank.map((_,i)=>state.extra[j][i])));
+return [base,...exceptions].join(String.fromCharCode(10));
+}
+function wireCopy(id,field,status){
+link(id,async()=>{field.focus();field.select();try{await navigator.clipboard.writeText(field.value);status.textContent=(id==='save'||id==='code')?'설정 코드를 복사했어. 따로 보관해 줘.':'복사했어. 적용할 대화에 붙여넣어 줘.'}catch{status.textContent='선택된 내용을 복사해 줘.'}});
+}
+function home(message=''){
+screen('세부 조정',100,'어디가 읽기 불편했어?','불편한 점을 적거나 아래에서 한 항목만 골라 봐.',
+'<textarea id="fm-remark" rows="2" aria-label="불편했던 점" maxlength="500" placeholder="표는 좋은데 아래에 같은 설명이 또 나와."></textarea><footer><span class="note">입력한 단어로 관련 항목을 찾아.</span>'+btn('find','관련 항목 찾기','go')+'</footer><div id="fm-suggest" role="status"></div>'+
+'<div class="line"><label for="fm-scope">적용 범위</label><select id="fm-scope">'+scopes.map((s,j)=>'<option value="'+j+'" '+(scope===j?'selected':'')+'>'+s+'</option>').join('')+'</select></div>'+
+'<div class="tags">'+topics.map((t,i)=>btn('test'+i,t+'<span class="dim">'+label(i,values()[i])+'</span>','')).join('')+'</div>'+
+(message?'<p class="msg">'+message+'</p>':'')+(history.length?'<footer>'+btn('undo','↶ 직전 변경 취소')+'</footer>':'')+
+'<details id="fm-guidebox"><summary>현재 지침과 적용 범위</summary><textarea rows="6" aria-label="현재 지침" readonly id="fm-all"></textarea><footer><span id="fm-ok" role="status"></span>'+btn('all','지침 복사','go')+'</footer></details><p class="note">이 화면에서만 유지돼. 복사한 지침은 채팅에 붙여넣어 줘.</p>'+
+'<details><summary>나중에 이어서 조정하기</summary><p class="note">이번 답변용 변경은 제외했어. 코드를 따로 보관했다가 여기에 붙여넣어 줘.</p><label for="fm-save">현재 설정 코드</label><textarea id="fm-save" rows="2" readonly></textarea><footer><span id="fm-saved" role="status"></span>'+btn('save','코드 복사','go')+'</footer><label for="fm-load">지난번 설정 코드</label><textarea id="fm-load" rows="2" maxlength="80" placeholder="RF2-…"></textarea><footer><span id="fm-error" role="alert"></span>'+btn('load','설정 불러오기','go')+'</footer></details>');
+main.insertAdjacentHTML('beforeend','<footer>'+btn('restart','처음부터')+btn('see','현재 지침 보기','go')+'</footer>');
+link('restart',resetTest);
+link('see',()=>{q('guidebox').open=true;q('all').focus()});
+const q=id=>main.querySelector('#fm-'+id),input=q('remark');
+input.value=remark;input.oninput=()=>{remark=input.value;q('suggest').innerHTML=''};
+q('scope').onchange=e=>{scope=Number(e.target.value);home()};
+q('all').value=guideText();wireCopy('all',q('all'),q('ok'));
+q('save').value='RF2-'+[3,1,2].map(j=>bank.map((_,i)=>j===3?state.base[i]+1:(state.extra[j][i]??-1)+1).join('')).join('-');
+wireCopy('save',q('save'),q('saved'));
+link('load',()=>{
+const code=q('load').value.trim(),parts=code.split('-').slice(1).map(part=>Array.from(part,c=>Number(c)-1));
+if(!/^RF2-[0-9]{8}-[0-9]{8}-[0-9]{8}$/.test(code)||parts.some(p=>p.some((x,i)=>x>=bank[i].length))){q('error').textContent='설정 코드 전체를 확인해 줘.';return}
+history=[{state,scope}];state={base:parts[0],extra:[{},{},{}]};
+for(const j of [1,2])parts[j].forEach((k,i)=>{if(k>=0)state.extra[j][i]=k});
+scope=3;remark='';home('이전 설정을 불러왔어.');
+});
+if(history.length){link('undo',()=>{const last=history.pop();state=last.state;scope=last.scope;home('직전 변경을 취소했어.')})}
+function open(i){focus=i;round=0;trial()}
+topics.forEach((_,i)=>link('test'+i,()=>open(i)));
+link('find',()=>{
+remark=input.value.trim();const area=q('suggest');
+if(!remark){area.textContent='불편했던 점을 한마디로 적어 줘.';return}
+const matches=topics.map((_,i)=>i).filter(i=>matchers[i].test(remark));
+area.innerHTML='<p class="msg">'+(matches.length?'다시 비교할 항목을 골라 봐.':'한 항목을 직접 고르거나 채팅에서 원문을 고쳐 봐.')+'</p><div class="tags">'+matches.map(i=>btn('try'+i,topics[i]+' 비교','')).join('')+btn('direct','채팅용 수정 요청 만들기','quiet')+'</div>';
+matches.forEach(i=>link('try'+i,()=>open(i)));
+link('direct',()=>{area.innerHTML='<label for="fm-query">직접 수정하려면 복사해서 원문과 함께 보내 줘.</label><textarea id="fm-query" readonly rows="5"></textarea><footer><span id="fm-confirm" role="status"></span>'+btn('get','요청 복사','go')+'</footer>';
+q('query').value=guideText()+String.fromCharCode(10)+'기존 지침 중 관련된 부분만 조정해 줘. 적용 범위는 '+scopes[scope]+'야. 다음은 내가 읽으며 느낀 점이야. '+remark;wireCopy('get',q('query'),q('confirm'))});
+});
+}
+function trial(){
+const set=samples(focus,round),seq=shuffled(set.map((_,i)=>i));
+screen(scopes[scope]+' · '+topics[focus],100,'어느 쪽이 더 편해?', '예문 '+(round+1)+' / 2　·　선택한 뒤 변경 내용을 확인할 수 있어.',
+'<div class="choices">'+seq.map((k,j)=>'<button type="button" class="choice" data-id="pick'+k+'"><b>'+('ABCD'[j])+'</b><span>'+set[k]+'</span></button>').join('')+'</div><footer>'+btn('keep','그대로 두기')+((scope===3?state.base[focus]>=0:state.extra[scope][focus]!=null)?btn('unset',scope===3?'미지정으로':'예외 지우기'):'')+btn('more','다른 예문')+btn('neither','다 마음에 안 들어')+'</footer>');
+seq.forEach(k=>link('pick'+k,()=>{draft=k;review()}));
+if(main.querySelector('[data-id="unset"]'))link('unset',()=>{
+ history=[{state:JSON.parse(JSON.stringify(state)),scope}];
+ if(scope===3)state.base[focus]=-1;else delete state.extra[scope][focus];
+ home('해당 항목의 설정을 지웠어.');
+});
+link('keep',()=>home('설정을 그대로 뒀어.'));link('more',()=>{round=1-round;trial()});link('neither',()=>{home('바꾸지 않았어. 원하는 표현을 직접 적어 줘.');main.querySelector('#fm-remark').focus()});
+}
+function review(){
+const i=focus,k=draft,old=values()[i],pair=samples(i,1-round);
+screen(scopes[scope]+' · '+topics[i],100,old===k?'이미 이 방식을 쓰고 있어.':label(i,old)+' → '+label(i,k),bank[i][k][1],
+(old>=0&&old!==k?'<h3>기존 예문</h3><div>'+pair[old]+'</div>':'')+'<h3>선택한 방식</h3><div class="passage">'+pair[k]+'</div><footer>'+btn('cancel','취소')+btn('back','다시 비교')+(old!==k?btn('apply',scopes[scope]+'에 반영','go'):btn('done','확인','go'))+'</footer>');
+link('back',trial);link('cancel',()=>home());
+if(old===k){link('done',()=>home());return}
+link('apply',()=>{history=[{state:JSON.parse(JSON.stringify(state)),scope}];if(scope===3)state.base[i]=k;else if(k===state.base[i])delete state.extra[scope][i];else state.extra[scope][i]=k;
+remark='';home(scopes[scope]+' · '+topics[i]+' 항목을 바꿨어.');});
+}
+start();
+})();
+</script>
+
+</body>
+</html>
