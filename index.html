@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#106251">
-<meta name="description" content="짧은 예문 8개를 비교하고 내게 잘 읽히는 AI 설명 지침을 만들어 보세요. 가입 없이 브라우저에서 바로 시작합니다.">
+<meta name="description" content="기본 8문항으로 AI 설명 지침을 만들고 긴 글, 이해도, 기억 검사 중 원하는 검사를 더 해 보세요.">
 <title>ReadFit-assist — 나에게 잘 읽히는 AI 답변</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23116454'/%3E%3Cpath fill='white' d='M7 11l12 4v16L7 27zM22 15l11-4v16l-11 4z'/%3E%3C/svg%3E">
 <style>
@@ -39,30 +39,16 @@
 #fitmini .line{justify-content:space-between;border-bottom:1px solid var(--hair);padding:8px 0;font-size:14px}
 #fitmini .line b,#fitmini summary{color:var(--brand)}
 #fitmini summary{cursor:pointer;padding:10px 0;font-weight:600}
-#fitmini label{display:block;font-size:13px;color:var(--soft);margin-top:13px}
-#fitmini textarea,#fitmini input{font:inherit;font-size:16px;line-height:1.6;min-width:0;background:var(--paper);border:1px solid var(--hair);color:var(--ink);border-radius:10px;padding:10px}
-#fitmini textarea{display:block;width:100%;resize:vertical;margin:6px 0}
-#fitmini input{width:105px}
 #fitmini details p{margin-bottom:10px;font-size:14px}
 @container(max-width:450px){#fitmini .choice{gap:8px;padding:11px 10px}#fitmini section{padding:16px 13px}#fitmini header{gap:12px}#fitmini .go{padding:9px 13px}#fitmini .quiet{padding:6px}#fitmini .line{gap:4px}}
 #fitmini strong{font-weight:700}
 #fitmini .mini{margin:5px 0}
 #fitmini .mini span:nth-child(n+4){border-top:1px solid var(--hair)}
-#fitmini select{font:inherit;max-width:100%;padding:7px 9px;border:1px solid var(--hair);background:var(--paper);color:var(--ink);border-radius:8px;min-height:44px}
 #fitmini .choice{line-height:1.72}
 #fitmini .choice[aria-pressed=true]>b{background:var(--brand);color:var(--paper)}
-#fitmini .line label{margin:0}
-#fitmini .tags{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
-#fitmini .tags button{padding:7px 12px;font-size:14px;border-radius:10px}
-#fitmini .tags button:hover,#fitmini .tags button[aria-pressed=true]{background:var(--wash);border-color:var(--brand)}
-#fitmini .tags b{font-weight:500;color:var(--brand)}
-#fitmini .inset{display:block;padding-left:13px;border-left:3px solid var(--hair);margin:6px 0}
 #fitmini details{margin-top:10px;border-top:1px solid var(--hair)}
-#fitmini .pick{width:100%;margin-top:5px}
 #fitmini .dim{font-size:13px;color:var(--soft);display:block}
-#fitmini .pro{font-weight:600;color:var(--brand)}
 #fitmini .mini{font-variant-numeric:tabular-nums}
-#fitmini .msg{margin-top:12px;color:var(--brand);font-weight:600}
 
 html{background:#f4f6f1;color:#18312d}
 body{margin:0}
@@ -80,20 +66,15 @@ body{margin:0}
 #fitmini .choice>b{font:700 14px/30px system-ui,sans-serif;width:30px;border-radius:9px}
 #fitmini .note,#fitmini .quiet,#fitmini footer{font-size:14px}
 #fitmini .go{border-radius:11px}
-#fitmini .tags button{flex:1 1 22%;text-align:center}
-#fitmini .tags .dim{margin-top:3px}
-#fitmini .note+#fm-guide,#fitmini #fm-remark{margin-top:18px}
-#fitmini textarea{font-size:15px}
 #fitmini footer{margin-top:17px}
 #fitmini footer .quiet{padding-inline:4px}
 #fitmini .mini{width:100%;font-size:14px;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--hair);border-radius:8px;overflow:hidden}
 #fitmini .mini span{padding:4px 2px}
 #fitmini .mini span:nth-child(-n+3){background:var(--wash)}
-#fitmini [data-id=resume]{display:block;margin:auto;color:var(--brand);font-weight:600}
 #fitmini .bottom{margin:18px auto 0;max-width:690px;color:var(--soft);text-align:center;font-size:13px}
 #fitmini .bottom summary{display:inline-block;font-size:13px;cursor:pointer;padding:5px}
 #fitmini .bottom p{max-width:530px;margin:6px auto}
-#fitmini :is(button,select,textarea,summary):focus-visible{outline:3px solid #c67c0d;outline-offset:3px}
+#fitmini :is(button,summary):focus-visible{outline:3px solid #c67c0d;outline-offset:3px}
 #fitmini .quiet[disabled]{opacity:.45;cursor:default}
 @media(hover:hover){#fitmini .choice:hover{background:var(--wash)}}
 @media(prefers-color-scheme:dark){
@@ -107,7 +88,6 @@ html{background:#111d1a}
 #fitmini header b{font-size:17px;gap:7px}
 #fitmini header{gap:8px}
 #fitmini header span{font-size:12px}
-#fitmini .tags button{flex-basis:44%}
 #fitmini .choices{margin-top:18px}
 #fitmini .note,#fitmini footer,#fitmini .quiet{font-size:13px}
 #fitmini .go{font-size:14px}
@@ -138,6 +118,55 @@ html{background:#111d1a}
  #fitmini .alternative svg{width:17px;height:17px}
 }
 @media(prefers-reduced-motion:reduce){#fitmini *{transition:none!important}}
+#fitmini .guide{margin:18px 0 0;padding:16px 18px;background:var(--wash);border-radius:14px}
+#fitmini .guide p{white-space:pre-line;line-height:1.72;font-size:15px;user-select:text}
+#fitmini .guide footer{margin:12px 0 0;gap:10px}
+#fitmini .guide .note{flex:1;min-width:130px;font-size:13px}
+#fitmini .guide .go{margin-left:auto}
+#fitmini .optional{margin:25px 0 10px;display:flex;align-items:baseline;gap:10px}
+#fitmini .optional h2{margin:0;font-size:19px}
+#fitmini .optional span{font-size:13px;color:var(--soft)}
+#fitmini .tests{display:grid;gap:9px}
+#fitmini .test{display:flex;align-items:center;gap:14px;padding:14px}
+#fitmini .test>span{flex:1}
+#fitmini .test svg{flex:none;width:40px;height:40px;padding:9px;border-radius:12px;background:var(--wash);color:var(--brand)}
+#fitmini .test:nth-child(2) svg{background:#edf2ff;color:#39558b}
+#fitmini .test:nth-child(3) svg{background:#fcf0da;color:#875118}
+#fitmini .test::after{content:"";width:8px;height:8px;border-top:2px solid var(--brand);border-right:2px solid var(--brand);transform:rotate(45deg);margin-right:5px}
+#fitmini .test:hover{border-color:var(--brand)}
+#fitmini .done{color:var(--brand);font-size:12px;font-weight:600;margin-left:8px}
+#fitmini .fine{margin:18px 0 0;font-size:13px;color:var(--soft)}
+#fitmini .reading{display:block;line-height:1.8}
+#fitmini .reading+.reading{margin-top:10px}
+#fitmini .ruler{display:grid;gap:9px}
+#fitmini .ruler>span{display:grid;grid-template-columns:auto 1fr;gap:10px}
+#fitmini .ruler i{color:var(--brand);font-weight:700;font-style:normal}
+#fitmini .passage h3{margin-top:0}
+#fitmini .quiz .choice{padding:12px 15px;align-items:center}
+#fitmini .quiz{gap:9px;margin-top:16px}
+#fitmini .scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 14px}
+#fitmini .scoreboard>div{background:var(--wash);padding:13px 16px;border-radius:12px}
+#fitmini .scoreboard b{display:block;font-size:22px;color:var(--brand)}
+#fitmini .review{font-size:14px;margin:10px 0 16px}
+#fitmini .review li+li{margin-top:7px}
+#fitmini .review ol{margin:6px 0;padding-left:22px}
+#fitmini .review .passage{margin:6px 0;font-size:14px}
+#fitmini .decision{margin:16px 0;display:flex;gap:8px;flex-wrap:wrap}
+#fitmini .decision button{padding:10px 14px;font-size:14px}
+#fitmini .decision button[aria-pressed=true]{border-color:var(--brand);color:var(--brand);background:var(--wash);font-weight:bold}
+#fitmini .long .choice{align-items:start}
+#fitmini .long .mini{font-size:14px}
+#fitmini .return{border-top:1px solid var(--hair);margin-top:16px;display:flex;justify-content:center}
+@media(max-width:520px){
+ #fitmini .guide{padding:14px}
+ #fitmini .test{gap:10px;padding:12px 10px}
+ #fitmini .test svg{width:34px;height:34px;padding:7px}
+ #fitmini .long .choice{display:block;text-align:left}
+ #fitmini .long .choice>b{display:inline-block;margin-bottom:7px}
+ #fitmini .long .choice>span{display:block}
+ #fitmini .optional{flex-wrap:wrap;gap:4px 10px}
+ #fitmini .scoreboard>div{padding:11px}
+}
 </style>
 </head>
 <body>
@@ -147,8 +176,8 @@ html{background:#111d1a}
   <div class="fm-track" aria-hidden="true"><div id="fm-fill"></div></div>
   <main id="fm-body"></main><noscript>테스트를 시작하려면 브라우저에서 JavaScript를 켜 줘.</noscript>
  </section>
- <div class="bottom">8문항으로 나에게 맞는 AI 설명 지침 만들기
- <details><summary>응답은 어디에 남을까?</summary><p>이 앱은 선택한 답과 입력한 의견을 브라우저에서만 처리해. 새로고침하면 설정이 사라질 수 있으니 다시 쓰려면 결과의 설정 코드를 복사해 둬. GitHub Pages에서 접속하면 호스팅 제공자가 보안을 위해 접속 IP를 기록해.</p></details></div>
+ <div class="bottom">ReadFit-assist · 나에게 맞는 AI 설명 찾기
+ <details><summary>응답은 어디에 남을까?</summary><p>답은 이 브라우저에서만 처리해. 새로고침하거나 탭을 닫으면 결과가 사라져. 다시 쓰려면 지침을 복사해 둬. GitHub Pages에서 접속하면 호스팅 제공자가 보안을 위해 접속 IP를 기록해.</p></details></div>
 </div>
 
 <script>
@@ -165,9 +194,7 @@ const subjects=['주간 회의 시간','비 오는 날의 출근길','주문 처
 const qs=[
 ['결론 위치','어느 순서가 더 편하게 읽혀?',[
  ['두괄식','결론을 먼저 말해 줘.',meeting+' '+meetingReasons],
- ['미괄식','근거를 설명하고 마지막에 결론을 말해 줘.',meetingReasons+' '+meeting],
- // Keep the original RF2 value available for manual settings and restored profiles.
- ['양괄식','먼저 결론을 말하고 끝에 핵심만 짚어 줘.']]],
+ ['미괄식','근거를 설명하고 마지막에 결론을 말해 줘.',meetingReasons+' '+meeting]]],
 ['문장 길이','어느 쪽이 더 술술 읽혀?',[
  ['짧게','한 문장에 한 가지 생각을 담아 줘.','아침부터 비가 많이 내렸다. 버스 정류장에는 사람들이 길게 줄을 섰다. 버스 두 대를 연달아 놓쳤다. 나는 가까운 지하철역까지 걸어갔다.'],
  ['이어 쓰기','관련된 생각은 자연스럽게 한 문장으로 이어 줘.','아침부터 비가 많이 내리고 버스 정류장에는 사람들이 길게 줄을 섰다. 버스 두 대를 연달아 놓친 나는 가까운 지하철역까지 걸어갔다.']]],
@@ -223,9 +250,9 @@ const retryItems=[
 ];
 function shuffled(list){const arr=list.slice();for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
 const TIE=-1, PASS=-2;
-let step,answers,order,which,vote,compared,orig,firstPicks,retryPicks,retryOrder;
+let step,answers,order,which,vote,compared,firstPicks,retryPicks,retryOrder;
 function start(){
- state=null;history=[];remark='';scope=0;step=0;vote=null;compared=false;orig=[];
+ additions={};completed={};longAnswers=[];step=0;vote=null;compared=false;
  firstPicks=qs.map(()=>null);retryPicks=qs.map(()=>null);answers=qs.map(()=>-1);
  order=qs.map(q=>shuffled(q[2].flatMap((opt,i)=>opt[2]?[i]:[])));
  retryOrder=retryItems.map(q=>shuffled(q[2].map((_,i)=>i)));
@@ -262,10 +289,8 @@ function ask(retry=false){
  screen('읽기 취향　'+(step+1)+' / '+qs.length,100*(step+1)/(qs.length+1),q[1],hint,
   intro+'<div class="choices">'+cards+'</div><footer class="answer-actions">'+
   (first?'<span>기본 8문항</span>':btn('prev',retry?'← 첫 예문':'← 이전'))+
-  alternative('tie','차이 없음',current===TIE)+alternative('pass','건너뛰기',current===PASS)+'</footer>'+
-  (first?btn('resume','설정 코드로 이어하기'):''));
- if(first)link('resume',()=>{tune(qs.map(()=>-1));const field=main.querySelector('#fm-load');field.closest('details').open=true;field.focus()});
- else link('prev',retry?()=>ask(false):previousItem);
+  alternative('tie','차이 없음',current===TIE)+alternative('pass','건너뛰기',current===PASS)+'</footer>');
+ if(!first)link('prev',retry?()=>ask(false):previousItem);
  function select(k){
   if(retry)retryPicks[step]=k;
   else{
@@ -273,7 +298,6 @@ function ask(retry=false){
    if(k===TIE)return ask(true);
    retryPicks[step]=null;
   }
-  // The profile and RF2 code only receive a concrete option or “unspecified”.
   answers[step]=k<0?-1:k;
   if(++step===qs.length)compare();else ask();
  }
@@ -299,11 +323,11 @@ if(a[5]===2)values=grid(['구분','평균',x,'기간','4일',mark('2일')]);
 const example=data+(a[1]===1&&a[5]>0?(talk?' 대표값은 다음과 같아.':' 대표값은 다음과 같다.'):'')+' '+values;
 const extra=a[2]===1?(talk?' 세 값을 더한 12일을 3으로 나누면 평균 4일이 나와.':' 세 값을 더한 12일을 3으로 나누면 평균 4일이 나온다.'):'';
 const middle=a[4]===0?[why,example+extra]:[example+extra,why];
-const end=a[0]===1?conclusion():a[0]===2?'그래서 여기서는 '+mark('2일')+'을 대표값으로 '+(talk?'써.':'쓴다.'):'';
+const end=a[0]===1?conclusion():'';
 return [first,...middle,end].filter(Boolean).join(' ');
 }
 function compare(){
-orig=answers.slice();vote=null;compared=false;
+vote=null;compared=false;
 if(answers.every(x=>x<0))return result();
 const sample=compose(answers);
 if(sample===baseline)return result();
@@ -312,130 +336,218 @@ screen('마지막 비교',100,'어느 설명을 다시 읽고 싶어?','가상�
 '<div class="choices">'+[0,1].map(i=>card('c'+i,i,i===which?sample:baseline)).join('')+'</div><footer class="answer-actions compare">'+btn('prev','← 이전')+alternative('tie','비슷해')+alternative('neither','둘 다 불편해')+alternative('skip','비교 건너뛰기')+'</footer>');
 [0,1].forEach(i=>link('c'+i,()=>{vote=i;result()}));link('tie',()=>{vote=-1;result()});link('neither',()=>{vote=-2;result()});link('skip',()=>result());link('prev',previousItem);
 }
-function guide(){return answers.map((v,i)=>v<0?'':qs[i][2][v][1]).filter(Boolean).join(' ')}
-function result(){
-const empty=orig.every(v=>v<0);
-let note=!compared?'두 버전이 같아 비교를 생략했어.':('맞춤 글은 '+('AB'[which])+'였어. '+(vote===null?'비교는 건너뛰었어.':vote===-2?'아래에서 불편한 부분만 다시 맞춰 봐.':vote<0?'두 글이 비슷하게 느껴졌구나.':vote===which?'이번에는 맞춤 글을 골랐어.':'이번에는 기본 글을 골랐어. 원하는 항목만 바꿔 봐.'));
-const ties=retryPicks.filter(k=>k===TIE).length;
-if(empty)note=(ties===qs.length?'8개 항목 모두 두 번의 비교에서 차이를 느끼지 못했어.':ties?'차이 없음 '+ties+'개, 건너뛰기 '+(qs.length-ties)+'개로 모든 항목을 미지정으로 뒀어.':'모든 항목을 건너뛰었어.')+' 마지막 비교는 생략했어. 원하는 항목만 직접 정할 수 있어.';
-const rows=qs.map((q,i)=>'<div class="line"><label for="fmt'+i+'">'+q[0]+'</label><select data-num="'+i+'" id="fmt'+i+'">'+q[2].map((opt,k)=>'<option value="'+k+'"'+(answers[i]===k?' selected':'')+'>'+opt[0]+'</option>').join('')+'<option value="-1"'+(answers[i]<0?' selected':'')+'>지정 안 함</option></select></div>').join('');
-screen('결과　·　첫 설정',100,'내 AI 설명 지침',note,
-'<label for="fm-guide">아래 문장을 복사해 사용하는 AI 채팅에 붙여 넣어 줘.</label><textarea id="fm-guide" readonly rows="5"></textarea><footer>'+btn('edit','항목별 조정')+btn('copy','지침 복사','go')+'</footer><p class="note" id="fm-feedback" role="status"></p><div id="fm-editor" hidden>'+rows+'<h3>바꾼 글 미리 보기</h3><div class="passage" id="fm-preview"></div></div><footer><span>읽기 선호만 확인했어. 이해도와 장기 기억은 따로 확인해야 해.</span>'+btn('reset','처음부터')+'</footer>');
-const backup=document.createElement('details');
-backup.innerHTML='<summary>다음에 이어 쓸 설정 코드</summary><p class="note">이 코드를 따로 보관해 뒀다가 첫 화면에서 불러와 줘.</p><textarea id="fm-code" aria-label="설정 코드" readonly rows="2"></textarea><footer><span id="fm-copied" role="status"></span>'+btn('code','코드 복사','go')+'</footer>';
-main.insertBefore(backup,main.lastElementChild);
-const codeBox=backup.querySelector('textarea');
-wireCopy('code',codeBox,backup.querySelector('#fm-copied'));
-const field=main.querySelector('textarea'),feedback=main.querySelector('#fm-feedback'),editor=main.querySelector('#fm-editor');
-function refresh(){codeBox.value='RF2-'+answers.map(v=>v+1).join('')+'-00000000-00000000';backup.querySelector('#fm-copied').textContent='';const value=guide();field.value=value||'글의 목적에 맞게 설명해 줘.';feedback.textContent='';main.querySelector('#fm-preview').innerHTML=value?compose(answers):baseline}
-refresh();main.querySelectorAll('select').forEach(s=>s.onchange=()=>{answers[Number(s.dataset.num)]=Number(s.value);refresh()});
-link('edit',()=>{editor.hidden=!editor.hidden;main.querySelector('[data-id="edit"]').textContent=editor.hidden?'항목별 조정':'조정 닫기'});
-link('copy',async()=>{field.focus();field.select();try{await navigator.clipboard.writeText(field.value);feedback.textContent='복사했어. 채팅에 붙여넣어 줘.'}catch{feedback.textContent='선택된 내용을 복사해 줘. 컴퓨터에서는 Ctrl+C 또는 ⌘C를 누르면 돼.'}});
-const refine=document.createElement('div');
-refine.innerHTML=btn('tune','추가 테스트 · 불편한 점 조정','go');
-main.insertBefore(refine,main.lastElementChild);
-link('tune',()=>tune(answers));
-link('reset',resetTest);
+const tests={
+ long:{title:'긴 글 검사',desc:'긴 글에서 읽기 편한 방식 비교 · 8문항',icon:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20'},
+ understand:{title:'이해도 검사',desc:'글을 보며 새 상황에 규칙 적용하기 · 4문항',icon:'M4 6l2 2 4-5M4 16l2 2 4-5M13 6h8M13 16h8'},
+ memory:{title:'기억 검사',desc:'글을 가린 뒤 방금 읽은 내용 떠올리기 · 6문항',icon:'M3 11a9 9 0 1 1 3 8M3 5v6h6M12 7v5l3 2'}
+};
+let additions,completed,longAnswers;
+function guide(){
+ const base=answers.map((v,i)=>v<0?'':qs[i][2][v][1]).filter(Boolean).join(' ');
+ return [base,additions.long?'긴 글을 쓸 때는 다음 방식을 우선해 줘. '+additions.long:'',
+  additions.understand,additions.memory].filter(Boolean).join('\n\n');
 }
-function resetTest(){if(window.confirm('현재 선택과 조정 내역을 모두 지우고 새로 시작할까?'))start()}
+function result(message=''){
+ let note='마지막 두 글이 같아서 비교를 생략했어.';
+ if(answers.every(v=>v<0))note='기본 검사에서 뚜렷한 선호를 고르지 않았어. 원하는 추가 검사로 시작해도 돼.';
+ if(compared)note='맞춤 글은 '+('AB'[which])+'였어. '+(vote===null?'마지막 비교는 건너뛰었어.':
+  vote===-2?'두 글 모두 아쉬워서 앞서 고른 답만 반영했어.':vote<0?'두 글이 비슷하게 느껴졌구나.':
+  vote===which?'이번에는 맞춤 글을 골랐어.':'기본 글을 골랐어. 앞서 고른 답은 그대로 뒀어.');
+ const text=guide();
+ const choices=Object.entries(tests).map(([id,t])=>btn(id,
+  '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+t.icon+'"/></svg>'+
+  '<span><b>'+t.title+'</b>'+(completed[id]?'<span class="done">'+(additions[id]?'반영됨':'완료')+' · 다시 하기</span>':'')+
+  '<span class="dim">'+t.desc+'</span></span>','test')).join('');
+ screen('기본 검사 완료',100,text?'내 AI 설명 지침':'추가로 비교해 볼까?',message||note,
+  (text?'<div class="guide"><p id="fm-guide"></p><footer><span id="fm-feedback" class="note" role="status">복사해서 평소 쓰는 AI 채팅에 붙여 넣어 줘.</span>'+btn('copy','지침 복사','go')+'</footer></div>':'')+
+  '<div class="optional"><h2>원하는 검사만 더 해 봐</h2><span>선택 사항</span></div>'+
+  '<div class="tests">'+choices+'</div><p class="fine">검사마다 제안을 확인하고 반영할 수 있어. 새로고침하면 결과가 사라져.</p>'+
+  '<div class="return">'+btn('reset','처음부터 다시 하기')+'</div>');
+ if(text){
+  const field=main.querySelector('#fm-guide'),feedback=main.querySelector('#fm-feedback');
+  field.textContent=text;
+  link('copy',async()=>{
+   try{await navigator.clipboard.writeText(text);feedback.textContent='복사했어. AI 채팅에 붙여 넣어 줘.'}
+   catch{
+    const range=document.createRange();range.selectNodeContents(field);
+    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+    feedback.textContent='위의 지침을 선택했어. 복사 메뉴나 Ctrl+C로 복사해 줘.';
+   }
+  });
+ }
+ link('long',doLong);
+ for(const id of ['understand','memory'])link(id,()=>doQuiz(id));
+ link('reset',()=>{if(window.confirm('검사 결과와 지침을 지우고 처음부터 다시 할까?'))start()});
+}
+function exitButton(){return '<div class="return">'+btn('exit','검사 그만두고 결과로 돌아가기')+'</div>'}
+function wireExit(){link('exit',()=>result('추가 검사를 중단했어. 이전 결과는 그대로야.'))}
+function proposal(id,note,detail,rule,back,tie=false,nextLong=null){
+ const changed=nextLong?rule!==(additions.long||''):rule&&additions[id]!==rule;
+ const prompt=changed?(id==='long'?'긴 글에만 적용할 지침':'지침에 추가할 한 문장'):'';
+ const preview=changed?'<h3>'+prompt+'</h3><div class="guide"><p>'+(rule||'긴 글도 기본 지침을 따르도록 이전 제안을 지워.')+'</p></div>'+
+  (additions[id]?'<p class="fine">반영하면 이 검사의 이전 제안을 대체해. 다른 검사 결과는 그대로야.</p>':''):
+  '<p class="note">'+(rule?'이미 같은 지침을 쓰고 있어.':tie?'고르지 않아도 기존 지침은 유지돼.':'')+'</p>';
+ screen(tests[id].title+' 완료',100,changed?'이렇게 설명해 달라고 할까?':'검사 결과',note,detail+preview+
+  '<footer>'+btn('keep',changed?'그대로 두기':'결과로 돌아가기',changed?'quiet':'go')+(changed?btn('apply','지침에 반영하기','go'):'')+'</footer>'+
+  (back?'<div class="return">'+btn('prev','← 이전 문항')+'</div>':''));
+ function finish(apply){
+  completed[id]=true;
+  if(apply){additions[id]=rule;if(nextLong)longAnswers=nextLong}
+  result(tests[id].title+(apply?' 결과를 반영했어. 바뀐 지침을 복사해 줘.':'를 마쳤어. 기존 지침은 그대로야.'));
+ }
+ if(back)link('prev',back);
+ link('keep',()=>finish(false));
+ if(changed)link('apply',()=>finish(true));
+}
 
-const bank=qs.map(q=>q[2].map(a=>a.slice(0,2)));
-bank[1].push(['자연스럽게 끊기','관련된 내용은 이어 쓰고 생각이 바뀌면 문장을 나눠 줘.']);
-bank[2].push(['핵심과 이유','핵심과 필요한 이유까지만 설명해 줘.']);
-bank[3].push(['존댓말','부드러운 존댓말로 써 줘.']);
-bank[5].push(['차이까지 표에','비교표 안에 수치 차이와 의미를 담고 본문에서 되풀이하지 마.']);
-bank[6].push(['강조와 들여쓰기','핵심어는 굵게, 하위 설명은 들여쓴 목록으로 정리해 줘.']);
-bank[7].push(['별도 풀이','첫 등장에 영문과 한글을 함께 쓰고 뜻을 별도로 풀어 줘.']);
-const topics=['결론 위치','문장 길이','설명 분량','말투','개념 순서','비교 방식','강조와 배치','용어 풀이'];
-const matchers=[/결론|앞부분|뒤에|요점|두괄|미괄|양괄/,/문장|호흡|한 문|뚝뚝|끊어/,/길어|길다|분량|장황|간단|짧|자세|부족|많아|이유|요약|반복|중복|되풀이/,/말투|반말|존댓|존대|딱딱|어조|대화체|문어체/,/개념|사례|예시|예를|원리|정의|추상/,/비교|도표|표가|표는|표를|표로|표에|표 안|표 밑|표 아래|수치|차이|숫자/,/들여|정리|굵|강조|빽빽|문단|줄바꿈|배치|가독|한눈|눈에|목록/,/용어|영어|낯선|영문|뜻|한글|괄호|전문|약어/];
-const scopes=['이번 답변','논문 요약','업무 보고','기본 지침'];
-const label=(i,k)=>k<0?'미지정':bank[i][k][0];
-function samples(i,n){
-const pad=s=>'<span class="inset">'+s+'</span>';
-if(i===0){const [a,b,c]=n?['이번 강의는 녹화할 거야.','참석자 절반이 해외에 있어.','그래서 이번에는 녹화해 두기로 했어.']:['오후에 장비를 점검해.','오전에 예약이 몰렸어.','점검은 오후에 진행돼.'];return [a+' '+b,b+' '+a,a+' '+b+' '+c]}
-if(i===1)return n?['실험이 끝났어. 기록을 정리했어. 팀에 보냈어.','실험이 끝나서 기록을 정리한 뒤 팀에 보냈어.','실험이 끝났어. 기록을 정리한 뒤 팀에 보냈어.']:['비가 왔어. 길이 막혔어. 도착이 늦었어.','비가 와서 길이 막히는 바람에 도착이 늦었어.','비가 와서 길이 막혔어. 도착이 늦었어.'];
-if(i===2)return n?['결과 발표가 연기됐어.','추가 검토로 결과 발표가 수요일에서 금요일로 이틀 미뤄졌어.','추가 검토가 필요해서 결과 발표가 미뤄졌어.']:['대기 시간이 줄었어.','창구를 하나 더 열었더니 평균 대기 시간이 10분에서 6분으로 줄었어.','창구를 하나 더 열었더니 대기 시간이 줄었어.'];
-if(i===3){const a=n?'기록을 남기면 다음에 같은 조건을 찾기 쉬':'제목을 먼저 보면 글의 흐름을 잡기 쉬';return [a+'워.',a+'워진다.',a+'워요.']}
-if(i===4){const [a,b]=n?['범위는 최댓값에서 최솟값을 뺀 값이야.','2, 5, 9의 범위는 7이야.']:['평균은 합계를 개수로 나눈 값이야.','2와 6의 평균은 4야.'];return [a+' '+b,b+' '+a]}
-if(i===5){const [a,b,c]=n?['12만 원','9만 원','3만 원 절감']:['20분','15분','5분 단축'];return [n?'비용이 12만 원에서 9만 원으로 3만 원 줄었어.':'시간이 20분에서 15분으로 5분 줄었어.','• 기존　'+a+'<br>• 신규　'+b+'<br>• 효과　'+c,grid(['구분','기존','신규',n?'비용':'시간',a,b])+c,grid(['기존','신규','차이',a,b,c])]}
-if(i===6){const [a,b,c]=n?['결과 검토','단위 확인','누락 값 확인']:['회의 준비','자료 공유','참석자 확인'];const rest='에 필요한 일은 '+b+(n?'과 ':'와 ')+c+'이야.';return [a+rest,'<strong>'+a+'</strong>'+rest,'<strong>'+a+'</strong>'+pad('• '+b+'<br>• '+c)]}
-const [a,b,c,d]=n?['Median','중앙값','세 값을 크기순으로 놓았을 때 가운데 있는 값','4일']:['Throughput','처리량','일정 시간에 처리한 작업의 양','시간당 30건'];return [a+'은 '+d+'이야.',a+'('+c+')은 '+d+'이야.',a+'('+b+')은 '+d+'이야.'+pad('<strong>'+b+'</strong>은 '+c+'이야.')];
+// Long samples correspond to the same option indices as the basic questions.
+const blocks=(...texts)=>texts.map(t=>'<span class="reading">'+t+'</span>').join('');
+const reversed=(x,y)=>[blocks(x,y),blocks(y,x)];
+const library='다음 달부터 토요일에는 동네 도서관의 소모임실 두 곳을 개인 열람실로 개방한다. 평일과 일요일에는 지금처럼 소모임 예약을 받는다.';
+const data='지난 석 달 동안 토요일마다 열람실 좌석이 오전에 모두 찼다. 빈자리를 기다리다 그냥 돌아간 이용자도 하루 평균 스무 명이었다. 같은 시간에 소모임실을 예약한 팀은 한 달에 한 팀뿐이었다.';
+const principleLong='매몰비용은 이미 지출해서 어떤 선택을 해도 돌려받을 수 없는 비용이다. 앞으로 무엇을 할지 정할 때는 지금부터 달라지는 비용과 이익을 비교하면 된다.';
+const exampleLong='환불할 수 없는 공연 표를 5만 원에 샀는데 공연 당일에 재미있어 보이는 무료 강연이 생겼다. 공연을 보든 강연을 듣든 5만 원은 돌아오지 않는다. 두 시간 동안 어느 쪽에서 더 즐거울지를 생각하면 된다.';
+const fares=['이용권','요금','이용 시간','아침권','4천 원','06~10시','낮권','6천 원','10~17시','저녁권','5천 원','17~22시','종일권','9천 원','06~22시'];
+const fareText='동네 체육관은 평일에 하루 이용권 네 종류를 판매한다. 이용권에 표시된 시간 안에는 여러 번 드나들 수 있고, 운동복 대여료는 별도다.';
+const hike=mark=>blocks('숲길 걷기 행사 참가자는 '+mark('토요일 오전 8시 40분')+'까지 '+mark('공원 북문 시계탑')+' 앞으로 모인다. 도착하면 안내소에서 이름을 확인하고 조별로 지도와 물을 받아 출발한다.',
+ '산책로를 따라 전망대까지 올라갔다가 다른 길로 내려온다. 돌아오는 버스는 '+mark('낮 12시 30분')+'에 '+mark('남문 주차장')+'에서 출발한다. 차를 가져온 사람은 정문까지 순환 버스를 이용할 수 있다.');
+const photos=term=>blocks('매주 같은 장소에서 풍경 사진을 찍어 웹사이트에 올린다. 처음에는 방문자가 사진을 한 장씩 넘길 때마다 서버에서 큰 이미지를 다시 받아 왔다. 한 번 본 사진으로 돌아가도 기다려야 했다.',
+ '개발팀은 이 문제를 줄이려고 '+term+'을 적용했다. 이제 최근에 본 사진은 기기에 남아 있어 다시 열면 곧바로 나타난다. 사진이 바뀌면 기기에 저장해 둔 예전 파일도 새것으로 교체한다.');
+const longItems=[
+ ['도서관 공간 활용','어떤 순서로 읽을 때 요지가 잘 잡혀?',reversed(library,data)],
+ ['기차 여행','어느 글이 더 자연스럽게 읽혀?',[
+  blocks('출발을 하루 앞두고 기차표 예매 내역을 확인했다. 친구와 내 좌석은 서로 다른 칸에 있었다. 나란히 앉을 자리는 남아 있지 않았다. 우리는 일단 예매한 표를 그대로 두기로 했다.',
+  '다음 날 아침에 역에 조금 일찍 도착했다. 매표소 직원에게 취소된 자리가 있는지 물었다. 마침 창가 쪽 두 자리가 비었다. 우리는 표를 바꾸고 같은 칸에 올랐다.'),
+  blocks('출발을 하루 앞두고 기차표 예매 내역을 확인해 보니 친구와 내 좌석은 서로 다른 칸에 있었다. 나란히 앉을 자리는 남아 있지 않아 우리는 일단 예매한 표를 그대로 두기로 했다.',
+  '다음 날 아침에 역에 조금 일찍 도착해서 매표소 직원에게 취소된 자리가 있는지 물었다. 마침 창가 쪽 두 자리가 비어 우리는 표를 바꾸고 같은 칸에 올랐다.')]],
+ ['영화관 입장 대기','어느 정도의 정보가 있으면 충분해?',[
+  blocks('지난달부터 주말 저녁에 영화관 입구를 한 곳 더 열었다. 관객이 표를 보여 주고 상영관에 들어갈 때까지 걸리는 시간이 평균 5분 줄었다. 특히 두 편이 비슷한 시간에 시작할 때 줄이 짧아졌다.',
+  '평일 저녁에는 관객이 많지 않아 입구를 더 열어도 차이가 거의 없었다. 다음 달에도 주말 저녁에만 입구를 추가로 열 계획이다.'),
+  blocks('지난달부터 토요일과 일요일 오후 6시부터 9시까지 영화관 입구를 한 곳에서 두 곳으로 늘렸다. 주말 8일간 관객 640명을 관찰한 결과, 표를 보여 주고 상영관에 들어갈 때까지 걸리는 시간이 평균 9분에서 4분으로 5분 줄었다. 특히 두 편이 10분 간격으로 시작할 때 줄이 짧아졌다.',
+  '평일 저녁에는 관객이 주말의 절반 정도여서 입구를 더 열어도 대기 시간 차이가 30초 이내였다. 다음 달에도 주말 저녁에만 입구를 추가로 열 계획이다.')]],
+ ['인터뷰 준비','어떤 말투로 설명을 듣고 싶어?',[
+  blocks('인터뷰를 준비할 때는 상대방에게 꼭 듣고 싶은 이야기를 한 문장으로 적어 봐. 그 문장을 보면서 질문을 세 개 정도 만들면 대화가 옆길로 새더라도 돌아올 지점이 생겨.',
+  '첫 질문은 최근에 있었던 일을 떠올리기 쉬운 것으로 골라 봐. 상대방이 구체적인 장면을 이야기하면 그때 어떤 선택을 했는지 물어봐. 인터뷰를 마치기 전에는 내가 이해한 내용을 짧게 정리해서 맞는지 확인해.'),
+  blocks('인터뷰를 준비할 때는 상대방에게 꼭 듣고 싶은 이야기를 한 문장으로 적는다. 그 문장을 보면서 질문을 세 개 정도 만들면 대화가 옆길로 새더라도 돌아올 지점이 생긴다.',
+  '첫 질문은 최근에 있었던 일을 떠올리기 쉬운 것으로 고른다. 상대방이 구체적인 장면을 이야기하면 그때 어떤 선택을 했는지 묻는다. 인터뷰를 마치기 전에는 내가 이해한 내용을 짧게 정리해서 맞는지 확인한다.')]],
+ ['매몰비용','어느 쪽이 개념을 따라가기 편해?',reversed(principleLong,exampleLong)],
+ ['체육관 이용권','시간과 요금을 함께 비교하기 편한 쪽은?',[
+  blocks(fareText,'아침권은 6시부터 10시까지 4천 원이고 낮권은 10시부터 17시까지 6천 원이다. 저녁권은 17시부터 22시까지 5천 원이고 종일권은 6시부터 22시까지 9천 원이다.'),
+  blocks(fareText,'• 아침권　4천 원　06~10시<br>• 낮권　6천 원　10~17시<br>• 저녁권　5천 원　17~22시<br>• 종일권　9천 원　06~22시'),
+  blocks(fareText,grid(fares))]],
+ ['숲길 걷기 행사','시간과 장소를 다시 찾기 편한 쪽은?',[hike(x=>x),hike(x=>'<strong>'+x+'</strong>')]],
+ ['사진을 빠르게 불러오는 방법','낯선 용어가 나올 때 어느 쪽이 편해?',[photos('캐싱'),photos('캐싱(한번 가져온 데이터를 저장해 두고 다시 쓰는 방식)')]]
+];
+function doLong(){
+ const picks=longItems.map(()=>null);
+ const orders=longItems.map(item=>shuffled(item[2].map((_,i)=>i)));
+ function show(i){
+  if(i===longItems.length){
+   const next=picks.map((v,j)=>v>=0?v:(longAnswers[j]??answers[j]));
+   const changed=next.flatMap((v,j)=>v>=0&&v!==answers[j]?[j]:[]);
+   const rules=changed.map(j=>qs[j][2][next[j]][1]).join(' ');
+   const note=rules===(additions.long||'')?'새로 반영할 차이가 없어서 현재 지침을 유지할게.':
+    changed.length?'기본 검사와 다른 '+changed.length+'가지야. 짧은 글에는 기본 지침을 그대로 쓸 수 있어.':'이번에는 기본 검사와 같은 방식을 골랐어.';
+   return proposal('long',note,'',rules,()=>show(i-1),false,next);
+  }
+  const [topic,title,options]=longItems[i],seq=orders[i];
+  screen('긴 글 검사　'+(i+1)+' / 8',(i+1)*100/8,title,'긴 글에서 더 편한 쪽을 골라 줘. 차이가 없거나 건너뛰면 기존 선택을 유지해.',
+   '<div class="retry-intro"><b>'+topic+'</b></div><div class="choices long">'+seq.map((k,j)=>card('l'+j,j,options[k],picks[i]===k)).join('')+
+   '</div><footer class="answer-actions">'+(i?btn('prev','← 이전'):'<span>8문항</span>')+alternative('tie','차이 없음',picks[i]===TIE)+alternative('pass','건너뛰기',picks[i]===PASS)+'</footer>'+exitButton());
+  if(i)link('prev',()=>show(i-1));
+  const pick=k=>{picks[i]=k;show(i+1)};
+  seq.forEach((k,j)=>link('l'+j,()=>pick(k)));
+  link('tie',()=>pick(TIE));link('pass',()=>pick(PASS));wireExit();
+ }
+ show(0);
 }
-let state,history,focus,round,scope,draft,remark;
-const values=(s=scope)=>state.base.map((v,i)=>s===3?v:state.extra[s][i]??v);
-const rules=arr=>arr.map((k,i)=>k==null||k<0?'':bank[i][k][1]).filter(Boolean).join(' ');
-function tune(seed){
-state={base:seed.slice(),extra:[{},{},{}]};history=[];round=0;scope=0;remark='';home();
+
+// The first option is the answer key. Shuffle the choices, topics and format assignment separately.
+const quizzes={
+ understand:{
+  names:['문단형','단계형'],
+  rules:['규칙을 적용하는 방법은 조건과 예외를 연결해 한 문단으로 설명해 줘.','규칙을 적용하는 방법은 확인할 순서대로 번호를 붙여 한 단계씩 설명해 줘.'],
+  passages:[
+   {title:'작업실 예약 규칙',lines:['작업실은 한 팀에 최대 6명까지 이용할 수 있다.','4명 이상이면 큰 방을 예약하고, 3명 이하면 작은 방을 예약한다.','이용 가능한 팀 중 영상 촬영을 하는 팀은 3명 이하여도 큰 방을 예약한다.'],
+    questions:[
+     ['두 명이 영상을 촬영하려고 해. 어떻게 예약해야 할까?','큰 방을 예약한다','작은 방을 예약한다','예약할 수 없다'],
+     ['일곱 명이 한 팀으로 영상을 촬영하려고 해. 어떻게 될까?','한 팀으로는 예약할 수 없다','큰 방을 예약한다','작은 방을 예약한다']]},
+   {title:'공연장 짐 보관 규칙',lines:['보관소는 가방 한 개당 최대 12kg까지 받는다.','8kg 이상이면 유료 보관함에 넣고, 8kg 미만이면 무료 보관함에 넣는다.','보관 가능한 가방 중 악기가 든 가방은 8kg 미만이어도 유료 보관함에 넣는다.'],
+    questions:[
+     ['악기가 든 14kg 가방을 가져왔어. 어디에 맡길 수 있을까?','보관소에 맡길 수 없다','무료 보관함에 맡긴다','유료 보관함에 맡긴다'],
+     ['악기가 든 5kg 가방은 어떻게 해야 할까?','유료 보관함에 맡긴다','무료 보관함에 맡긴다','보관소에 맡길 수 없다']]}
+  ]
+ },
+ memory:{
+  names:['이어 쓴 글','항목별 묶음'],
+  rules:['외울 내용은 관련된 사실을 서로 이어 짧은 문단으로 정리해 줘.','외울 내용은 관련된 사실끼리 묶고 각 줄 앞에 짧은 제목을 붙여 줘.'],
+  passages:[
+   {title:'마을 지도 만들기',labels:['모임','준비','마무리'],
+    lines:['토요일 오전 10시에 우체국 앞에서 모인다.','각자 색연필을 가져오고 지도는 현장에서 받는다.','골목을 돌아본 뒤에는 책방에 모여 지도를 완성한다.'],
+    questions:[
+     ['처음 모이는 장소는 어디였어?','우체국 앞','책방 앞','학교 앞'],
+     ['각자 가져올 물건은 뭐였어?','색연필','지도','수첩'],
+     ['지도를 완성하는 장소는 어디였어?','책방','우체국','학교']]},
+   {title:'철새 관찰 모임',labels:['모임','준비','마무리'],
+    lines:['일요일 오전 9시에 정자 앞에서 모인다.','각자 수첩을 가져오고 쌍안경은 현장에서 받는다.','강변을 따라 걸은 뒤에는 생태관에 모여 관찰 기록을 나눈다.'],
+    questions:[
+     ['처음 모이는 장소는 어디였어?','정자 앞','생태관 앞','전망대 앞'],
+     ['각자 가져올 물건은 뭐였어?','수첩','쌍안경','돗자리'],
+     ['관찰 기록을 나누는 장소는 어디였어?','생태관','전망대','정자']]}
+  ]
+ }
+};
+function passageHTML(p,style){
+ const content=style===0?p.lines.join(' '):'<div class="ruler">'+p.lines.map((t,i)=>'<span><i>'+(p.labels?p.labels[i]:(i+1)+'.')+'</i><span>'+t+'</span></span>').join('')+'</div>';
+ return '<div class="passage"><h3>'+p.title+'</h3>'+content+'</div>';
 }
-function guideText(includeOnce=true){
-const base=rules(state.base)||'글의 목적에 맞춰 설명해 줘.';
-const exceptions=(includeOnce?[1,2,0]:[1,2]).filter(j=>Object.keys(state.extra[j]).length).map(j=>(j===0?'바로 다음 답변에만':scopes[j]+'에만')+' 아래 규칙을 우선해 줘. '+rules(bank.map((_,i)=>state.extra[j][i])));
-return [base,...exceptions].join(String.fromCharCode(10));
+function doQuiz(id){
+ const quiz=quizzes[id],memory=id==='memory',styles=shuffled([0,1]);
+ const cases=shuffled(quiz.passages).map((p,i)=>({p,style:styles[i],given:[]}));
+ const n=cases[0].p.questions.length;
+ function read(i){
+  if(i===cases.length)return score();
+  if(!memory)return askOne(i,0);
+  screen('기억 검사　'+(i+1)+' / 2',100*(i*(n+1)+1)/(2*(n+1)),'잠시 뒤에 이 글을 떠올려 봐',
+   '두 글을 한 편씩 읽어 볼 거야. 다 읽으면 글이 사라지고, 방금 읽은 내용에 대해 세 가지를 물어볼게.',
+   passageHTML(cases[i].p,cases[i].style)+'<footer><span>글 '+(i+1)+' / 2</span>'+btn('hide','다 읽었어 · 문제 풀기','go')+'</footer>'+exitButton());
+  link('hide',()=>askOne(i,0));wireExit();
+ }
+ function askOne(i,j){
+  const {p,style,given}=cases[i],question=p.questions[j];
+  const options=shuffled([1,2,3]),idx=i*n+j+1;
+  const progress=memory?(i*(n+1)+j+2)/(2*(n+1)):idx/(2*n);
+  screen(tests[id].title+'　'+idx+' / '+(2*n),progress*100,question[0],
+   memory?'방금 읽은 글을 떠올려서 골라 줘.':'가상의 규칙이야. 글을 보면서 이 상황에 맞는 답을 골라 줘.',
+   (memory?'':passageHTML(p,style))+'<div class="choices quiz">'+options.map((k,h)=>card('q'+h,h,question[k])).join('')+
+   '</div><footer><span>글 '+(i+1)+' / 2</span>'+btn('unsure',memory?'기억이 안 나':'잘 모르겠어','alternative')+'</footer>'+exitButton());
+  function answer(k){given.push(k);if(j+1===n)read(i+1);else askOne(i,j+1)}
+  options.forEach((k,h)=>link('q'+h,()=>answer(k)));
+  link('unsure',()=>answer(0));wireExit();
+ }
+ function score(){
+  const scores=[0,0];
+  cases.forEach(c=>scores[c.style]=c.given.filter(k=>k===1).length);
+  const review='<details class="review"><summary>두 글과 정답 확인하기</summary>'+cases.map(({p,style,given})=>
+   passageHTML(p,style)+'<ol>'+p.questions.map((q,j)=>'<li>'+q[0]+'<br>'+(given[j]===1?'✓ 정답 · '+q[1]:'내 답 · '+(q[given[j]]||'모르겠음')+'<br>정답 · '+q[1])+'</li>').join('')+'</ol>').join('')+'</details>';
+  const board='<div class="scoreboard">'+quiz.names.map((name,k)=>'<div>'+name+'<b>'+scores[k]+' / '+n+'</b>정답</div>').join('')+'</div>';
+  const tie=scores[0]===scores[1],best=scores[0]>scores[1]?0:1;
+  const note=(tie?'두 방식의 정답 수가 같아. 원하면 더 편했던 방식을 직접 골라도 돼.':
+   '이번에는 ‘'+quiz.names[best]+'’에서 더 많이 맞혔어. 글의 주제나 난이도도 영향을 줄 수 있어.');
+  const limit=memory?'글을 읽은 직후 보기에서 고른 결과야. 장기 기억은 확인하지 않았어.':'두 글에 나온 규칙을 적용해 본 결과야. 전반적인 이해력을 판단할 수는 없어.';
+  const details=board+'<p class="note">'+limit+(completed[id]?' 같은 글을 다시 풀면 이전에 본 내용이 영향을 줄 수 있어.':'')+'</p>'+review;
+  function propose(k){
+   const choice=tie?'<div class="decision">'+quiz.names.map((name,index)=>'<button type="button" data-id="prefer'+index+'" aria-pressed="'+(index===k)+'">'+name+'</button>').join('')+'</div>':'';
+   proposal(id,note,details+choice,k<0?'':quiz.rules[k],null,tie);
+   if(tie)quiz.names.forEach((_,index)=>link('prefer'+index,()=>propose(index)));
+  }
+  propose(tie?-1:best);
+ }
+ read(0);
 }
-function wireCopy(id,field,status){
-link(id,async()=>{field.focus();field.select();try{await navigator.clipboard.writeText(field.value);status.textContent=(id==='save'||id==='code')?'설정 코드를 복사했어. 따로 보관해 줘.':'복사했어. 적용할 대화에 붙여넣어 줘.'}catch{status.textContent='선택된 내용을 복사해 줘.'}});
-}
-function home(message=''){
-screen('세부 조정',100,'어디가 읽기 불편했어?','불편한 점을 적거나 아래에서 한 항목만 골라 봐.',
-'<textarea id="fm-remark" rows="2" aria-label="불편했던 점" maxlength="500" placeholder="표는 좋은데 아래에 같은 설명이 또 나와."></textarea><footer><span class="note">입력한 단어로 관련 항목을 찾아.</span>'+btn('find','관련 항목 찾기','go')+'</footer><div id="fm-suggest" role="status"></div>'+
-'<div class="line"><label for="fm-scope">적용 범위</label><select id="fm-scope">'+scopes.map((s,j)=>'<option value="'+j+'" '+(scope===j?'selected':'')+'>'+s+'</option>').join('')+'</select></div>'+
-'<div class="tags">'+topics.map((t,i)=>btn('test'+i,t+'<span class="dim">'+label(i,values()[i])+'</span>','')).join('')+'</div>'+
-(message?'<p class="msg">'+message+'</p>':'')+(history.length?'<footer>'+btn('undo','↶ 직전 변경 취소')+'</footer>':'')+
-'<details id="fm-guidebox"><summary>현재 지침과 적용 범위</summary><textarea rows="6" aria-label="현재 지침" readonly id="fm-all"></textarea><footer><span id="fm-ok" role="status"></span>'+btn('all','지침 복사','go')+'</footer></details><p class="note">이 화면에서만 유지돼. 복사한 지침은 채팅에 붙여넣어 줘.</p>'+
-'<details><summary>나중에 이어서 조정하기</summary><p class="note">이번 답변용 변경은 제외했어. 코드를 따로 보관했다가 여기에 붙여넣어 줘.</p><label for="fm-save">현재 설정 코드</label><textarea id="fm-save" rows="2" readonly></textarea><footer><span id="fm-saved" role="status"></span>'+btn('save','코드 복사','go')+'</footer><label for="fm-load">지난번 설정 코드</label><textarea id="fm-load" rows="2" maxlength="80" placeholder="RF2-…"></textarea><footer><span id="fm-error" role="alert"></span>'+btn('load','설정 불러오기','go')+'</footer></details>');
-main.insertAdjacentHTML('beforeend','<footer>'+btn('restart','처음부터')+btn('see','현재 지침 보기','go')+'</footer>');
-link('restart',resetTest);
-link('see',()=>{q('guidebox').open=true;q('all').focus()});
-const q=id=>main.querySelector('#fm-'+id),input=q('remark');
-input.value=remark;input.oninput=()=>{remark=input.value;q('suggest').innerHTML=''};
-q('scope').onchange=e=>{scope=Number(e.target.value);home()};
-q('all').value=guideText();wireCopy('all',q('all'),q('ok'));
-q('save').value='RF2-'+[3,1,2].map(j=>bank.map((_,i)=>j===3?state.base[i]+1:(state.extra[j][i]??-1)+1).join('')).join('-');
-wireCopy('save',q('save'),q('saved'));
-link('load',()=>{
-const code=q('load').value.trim(),parts=code.split('-').slice(1).map(part=>Array.from(part,c=>Number(c)-1));
-if(!/^RF2-[0-9]{8}-[0-9]{8}-[0-9]{8}$/.test(code)||parts.some(p=>p.some((x,i)=>x>=bank[i].length))){q('error').textContent='설정 코드 전체를 확인해 줘.';return}
-history=[{state,scope}];state={base:parts[0],extra:[{},{},{}]};
-for(const j of [1,2])parts[j].forEach((k,i)=>{if(k>=0)state.extra[j][i]=k});
-scope=3;remark='';home('이전 설정을 불러왔어.');
-});
-if(history.length){link('undo',()=>{const last=history.pop();state=last.state;scope=last.scope;home('직전 변경을 취소했어.')})}
-function open(i){focus=i;round=0;trial()}
-topics.forEach((_,i)=>link('test'+i,()=>open(i)));
-link('find',()=>{
-remark=input.value.trim();const area=q('suggest');
-if(!remark){area.textContent='불편했던 점을 한마디로 적어 줘.';return}
-const matches=topics.map((_,i)=>i).filter(i=>matchers[i].test(remark));
-area.innerHTML='<p class="msg">'+(matches.length?'다시 비교할 항목을 골라 봐.':'한 항목을 직접 고르거나 채팅에서 원문을 고쳐 봐.')+'</p><div class="tags">'+matches.map(i=>btn('try'+i,topics[i]+' 비교','')).join('')+btn('direct','채팅용 수정 요청 만들기','quiet')+'</div>';
-matches.forEach(i=>link('try'+i,()=>open(i)));
-link('direct',()=>{area.innerHTML='<label for="fm-query">직접 수정하려면 복사해서 원문과 함께 보내 줘.</label><textarea id="fm-query" readonly rows="5"></textarea><footer><span id="fm-confirm" role="status"></span>'+btn('get','요청 복사','go')+'</footer>';
-q('query').value=guideText()+String.fromCharCode(10)+'기존 지침 중 관련된 부분만 조정해 줘. 적용 범위는 '+scopes[scope]+'야. 다음은 내가 읽으며 느낀 점이야. '+remark;wireCopy('get',q('query'),q('confirm'))});
-});
-}
-function trial(){
-const set=samples(focus,round),seq=shuffled(set.map((_,i)=>i));
-screen(scopes[scope]+' · '+topics[focus],100,'어느 쪽이 더 편해?', '예문 '+(round+1)+' / 2　·　선택한 뒤 변경 내용을 확인할 수 있어.',
-'<div class="choices">'+seq.map((k,j)=>'<button type="button" class="choice" data-id="pick'+k+'"><b>'+('ABCD'[j])+'</b><span>'+set[k]+'</span></button>').join('')+'</div><footer>'+btn('keep','그대로 두기')+((scope===3?state.base[focus]>=0:state.extra[scope][focus]!=null)?btn('unset',scope===3?'미지정으로':'예외 지우기'):'')+btn('more','다른 예문')+btn('neither','다 마음에 안 들어')+'</footer>');
-seq.forEach(k=>link('pick'+k,()=>{draft=k;review()}));
-if(main.querySelector('[data-id="unset"]'))link('unset',()=>{
- history=[{state:JSON.parse(JSON.stringify(state)),scope}];
- if(scope===3)state.base[focus]=-1;else delete state.extra[scope][focus];
- home('해당 항목의 설정을 지웠어.');
-});
-link('keep',()=>home('설정을 그대로 뒀어.'));link('more',()=>{round=1-round;trial()});link('neither',()=>{home('바꾸지 않았어. 원하는 표현을 직접 적어 줘.');main.querySelector('#fm-remark').focus()});
-}
-function review(){
-const i=focus,k=draft,old=values()[i],pair=samples(i,1-round);
-screen(scopes[scope]+' · '+topics[i],100,old===k?'이미 이 방식을 쓰고 있어.':label(i,old)+' → '+label(i,k),bank[i][k][1],
-(old>=0&&old!==k?'<h3>기존 예문</h3><div>'+pair[old]+'</div>':'')+'<h3>선택한 방식</h3><div class="passage">'+pair[k]+'</div><footer>'+btn('cancel','취소')+btn('back','다시 비교')+(old!==k?btn('apply',scopes[scope]+'에 반영','go'):btn('done','확인','go'))+'</footer>');
-link('back',trial);link('cancel',()=>home());
-if(old===k){link('done',()=>home());return}
-link('apply',()=>{history=[{state:JSON.parse(JSON.stringify(state)),scope}];if(scope===3)state.base[i]=k;else if(k===state.base[i])delete state.extra[scope][i];else state.extra[scope][i]=k;
-remark='';home(scopes[scope]+' · '+topics[i]+' 항목을 바꿨어.');});
-}
+
 start();
 })();
 </script>
-
 </body>
 </html>
